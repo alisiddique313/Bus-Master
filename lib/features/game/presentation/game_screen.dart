@@ -7,7 +7,6 @@ import '../domain/bus.dart';
 import '../domain/game_state.dart';
 import '../domain/level_definition.dart';
 import '../data/level_progress.dart';
-import '../domain/passenger.dart';
 import '../domain/passenger_color.dart';
 
 class GameScreen extends StatefulWidget {
