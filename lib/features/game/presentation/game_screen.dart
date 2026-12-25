@@ -34,12 +34,12 @@ class _GameScreenState extends State<GameScreen> {
   }
 
   Color _color(PassengerColor color) => switch (color) {
-    PassengerColor.coral => GameColors.coral,
-    PassengerColor.blue => GameColors.sky,
-    PassengerColor.yellow => GameColors.yellow,
-    PassengerColor.mint => GameColors.mint,
-    PassengerColor.purple => GameColors.lavender,
-  };
+        PassengerColor.coral => GameColors.coral,
+        PassengerColor.blue => GameColors.sky,
+        PassengerColor.yellow => GameColors.yellow,
+        PassengerColor.mint => GameColors.mint,
+        PassengerColor.purple => GameColors.lavender,
+      };
 
   Future<void> _board(Bus bus) async {
     final result = _engine.boardBus(_game, bus.id);
@@ -63,8 +63,8 @@ class _GameScreenState extends State<GameScreen> {
       final stars = _game.moves <= widget.level.busCount + 1
           ? 3
           : _game.moves <= widget.level.busCount + 3
-          ? 2
-          : 1;
+              ? 2
+              : 1;
       await _progressRepository.completeLevel(widget.level.number, stars);
     }
   }
@@ -159,11 +159,11 @@ class _GameScreenState extends State<GameScreen> {
                         itemCount: _game.buses.length,
                         gridDelegate:
                             const SliverGridDelegateWithFixedCrossAxisCount(
-                              crossAxisCount: 2,
-                              mainAxisSpacing: 12,
-                              crossAxisSpacing: 12,
-                              childAspectRatio: 1.42,
-                            ),
+                          crossAxisCount: 2,
+                          mainAxisSpacing: 12,
+                          crossAxisSpacing: 12,
+                          childAspectRatio: 1.42,
+                        ),
                         itemBuilder: (context, index) {
                           final bus = _game.buses[index];
                           return _BusCard(
@@ -229,26 +229,26 @@ class _SectionHeading extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Row(
-    children: [
-      Text(
-        title,
-        style: const TextStyle(
-          fontSize: 11,
-          fontWeight: FontWeight.w900,
-          letterSpacing: 1.1,
-        ),
-      ),
-      const Spacer(),
-      Text(
-        trailing,
-        style: const TextStyle(
-          color: GameColors.muted,
-          fontSize: 12,
-          fontWeight: FontWeight.w700,
-        ),
-      ),
-    ],
-  );
+        children: [
+          Text(
+            title,
+            style: const TextStyle(
+              fontSize: 11,
+              fontWeight: FontWeight.w900,
+              letterSpacing: 1.1,
+            ),
+          ),
+          const Spacer(),
+          Text(
+            trailing,
+            style: const TextStyle(
+              color: GameColors.muted,
+              fontSize: 12,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+        ],
+      );
 }
 
 class _Counter extends StatelessWidget {
@@ -259,28 +259,28 @@ class _Counter extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 8),
-    decoration: BoxDecoration(
-      color: Colors.white,
-      borderRadius: BorderRadius.circular(13),
-    ),
-    child: Column(
-      children: [
-        Text(
-          label,
-          style: const TextStyle(
-            fontSize: 9,
-            color: GameColors.muted,
-            fontWeight: FontWeight.w900,
-          ),
+        padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 8),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(13),
         ),
-        Text(
-          value,
-          style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w900),
+        child: Column(
+          children: [
+            Text(
+              label,
+              style: const TextStyle(
+                fontSize: 9,
+                color: GameColors.muted,
+                fontWeight: FontWeight.w900,
+              ),
+            ),
+            Text(
+              value,
+              style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w900),
+            ),
+          ],
         ),
-      ],
-    ),
-  );
+      );
 }
 
 class _BusCard extends StatelessWidget {
@@ -292,47 +292,49 @@ class _BusCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Material(
-    color: Colors.white,
-    borderRadius: BorderRadius.circular(20),
-    child: InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(20),
-      child: Padding(
-        padding: const EdgeInsets.all(12),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(Icons.directions_bus_rounded, size: 42, color: color),
-            const SizedBox(height: 5),
-            Text(
-              bus.color.name.toUpperCase(),
-              style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w900),
-            ),
-            const SizedBox(height: 7),
-            Row(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(20),
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(20),
+          child: Padding(
+            padding: const EdgeInsets.all(12),
+            child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
-              children: List.generate(
-                bus.capacity,
-                (index) => Container(
-                  width: 10,
-                  height: 10,
-                  margin: const EdgeInsets.symmetric(horizontal: 3),
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: index < bus.passengers ? color : GameColors.cream,
-                    border: Border.all(color: color, width: 1.2),
+              children: [
+                Icon(Icons.directions_bus_rounded, size: 42, color: color),
+                const SizedBox(height: 5),
+                Text(
+                  bus.color.name.toUpperCase(),
+                  style: const TextStyle(
+                      fontSize: 11, fontWeight: FontWeight.w900),
+                ),
+                const SizedBox(height: 7),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: List.generate(
+                    bus.capacity,
+                    (index) => Container(
+                      width: 10,
+                      height: 10,
+                      margin: const EdgeInsets.symmetric(horizontal: 3),
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color:
+                            index < bus.passengers ? color : GameColors.cream,
+                        border: Border.all(color: color, width: 1.2),
+                      ),
+                    ),
                   ),
                 ),
-              ),
+                const SizedBox(height: 4),
+                Text(
+                  '${bus.seatsLeft} seats left',
+                  style: const TextStyle(fontSize: 10, color: GameColors.muted),
+                ),
+              ],
             ),
-            const SizedBox(height: 4),
-            Text(
-              '${bus.seatsLeft} seats left',
-              style: const TextStyle(fontSize: 10, color: GameColors.muted),
-            ),
-          ],
+          ),
         ),
-      ),
-    ),
-  );
+      );
 }

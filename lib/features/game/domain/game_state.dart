@@ -9,8 +9,8 @@ class GameState {
     required List<Bus> buses,
     this.moves = 0,
     this.status = GameStatus.playing,
-  }) : queue = List.unmodifiable(queue),
-       buses = List.unmodifiable(buses);
+  })  : queue = List.unmodifiable(queue),
+        buses = List.unmodifiable(buses);
 
   final List<Passenger> queue;
   final List<Bus> buses;

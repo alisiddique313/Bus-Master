@@ -33,10 +33,8 @@ class LevelProgressRepository {
         coins: (data['coins'] as num?)?.toInt() ?? 0,
         bestStars: {
           for (final entry in storedStars.entries)
-            int.parse(entry.key): (entry.value as num)
-                .toInt()
-                .clamp(0, 3)
-                .toInt(),
+            int.parse(entry.key):
+                (entry.value as num).toInt().clamp(0, 3).toInt(),
         },
       );
     } on FormatException {
@@ -63,8 +61,8 @@ class LevelProgressRepository {
       unlockedLevel: level >= 100
           ? 100
           : (level + 1 > current.unlockedLevel
-                ? level + 1
-                : current.unlockedLevel),
+              ? level + 1
+              : current.unlockedLevel),
       coins: current.coins + ((stars - previousBest).clamp(0, 3).toInt() * 10),
       bestStars: best,
     );
