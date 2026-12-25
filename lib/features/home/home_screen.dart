@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../core/theme/game_theme.dart';
-import '../game/presentation/game_screen.dart';
+import '../game/presentation/level_select_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -67,7 +67,11 @@ class HomeScreen extends StatelessWidget {
                             icon: Icons.map_rounded,
                             label: 'Adventure',
                             color: GameColors.lavender,
-                            onTap: () => _showComingSoon(context),
+                            onTap: () => Navigator.of(context).push(
+                              MaterialPageRoute<void>(
+                                builder: (_) => const LevelSelectScreen(),
+                              ),
+                            ),
                           ),
                         ),
                         const SizedBox(width: 12),
