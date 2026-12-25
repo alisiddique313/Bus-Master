@@ -4,7 +4,7 @@ A premium, offline-first Android bus-sorting puzzle game built with Flutter.
 
 ## Project status
 
-Repository bootstrap. Application architecture and gameplay implementation are beginning on a dedicated feature branch.
+The playable foundation is implemented, including adventure levels, local progress saving, star ratings, and coin rewards.
 
 ## Development
 
