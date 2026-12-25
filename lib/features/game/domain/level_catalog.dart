@@ -13,8 +13,8 @@ class LevelCatalog {
       throw RangeError.range(number, 1, totalLevels, 'number');
     }
 
-    final colorCount = 2 + ((number - 1) ~/ 15).clamp(0, 3);
-    final capacity = 2 + ((number - 1) ~/ 25).clamp(0, 3);
+    final colorCount = 2 + ((number - 1) ~/ 15).clamp(0, 3).toInt();
+    final capacity = 2 + ((number - 1) ~/ 25).clamp(0, 3).toInt();
     final colors = PassengerColor.values.take(colorCount).toList();
     final queue = <Passenger>[];
 
