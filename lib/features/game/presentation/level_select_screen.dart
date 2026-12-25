@@ -70,7 +70,7 @@ class LevelSelectScreen extends StatelessWidget {
                           ? () => Navigator.of(context).push(
                                 MaterialPageRoute<void>(
                                   builder: (_) => GameScreen(
-                                    level: const LevelCatalog().level(number),
+                                    level: LevelCatalog().level(number),
                                   ),
                                 ),
                               )
