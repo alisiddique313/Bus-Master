@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../core/theme/game_theme.dart';
+import '../game/presentation/game_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -33,7 +34,9 @@ class HomeScreen extends StatelessWidget {
                     ),
                     const SizedBox(height: 25),
                     FilledButton(
-                      onPressed: () => _showComingSoon(context),
+                      onPressed: () => Navigator.of(context).push(
+                        MaterialPageRoute<void>(builder: (_) => const GameScreen()),
+                      ),
                       style: FilledButton.styleFrom(
                         backgroundColor: GameColors.coral,
                         foregroundColor: Colors.white,
