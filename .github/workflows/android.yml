@@ -33,7 +33,7 @@ jobs:
         shell: bash
         run: |
           if [ ! -d android ]; then
-            flutter create --platforms=android --project-name bus_master .
+            flutter create --platforms=android --org com.alisiddique --project-name busmaster .
           fi
 
       - name: Install dependencies
