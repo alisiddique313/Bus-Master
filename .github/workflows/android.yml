@@ -51,10 +51,13 @@ jobs:
       - name: Build release APK
         run: flutter build apk --release --build-name=1.0.0 --build-number=1
 
+      - name: Rename APK
+        run: cp build/app/outputs/flutter-apk/app-release.apk build/app/outputs/flutter-apk/bus-master.apk
+
       - name: Publish APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: bus-master-apk
-          path: build/app/outputs/flutter-apk/app-release.apk
+          path: build/app/outputs/flutter-apk/bus-master.apk
           if-no-files-found: error
           retention-days: 14
