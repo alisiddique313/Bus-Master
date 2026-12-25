@@ -28,11 +28,11 @@ class LevelProgressRepository {
       final data = jsonDecode(raw) as Map<String, dynamic>;
       final storedStars = data['bestStars'] as Map<String, dynamic>? ?? {};
       return LevelProgress(
-        unlockedLevel: (data['unlockedLevel'] as num?)?.toInt().clamp(1, 100) ?? 1,
+        unlockedLevel: (data['unlockedLevel'] as num?)?.toInt().clamp(1, 100).toInt() ?? 1,
         coins: (data['coins'] as num?)?.toInt() ?? 0,
         bestStars: {
           for (final entry in storedStars.entries)
-            int.parse(entry.key): (entry.value as num).toInt().clamp(0, 3),
+            int.parse(entry.key): (entry.value as num).toInt().clamp(0, 3).toInt(),
         },
       );
     } on FormatException {
