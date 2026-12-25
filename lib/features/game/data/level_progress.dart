@@ -61,7 +61,7 @@ class LevelProgressRepository {
           : (level + 1 > current.unlockedLevel
               ? level + 1
               : current.unlockedLevel),
-      coins: current.coins + ((stars - previousBest).clamp(0, 3) * 10),
+      coins: current.coins + ((stars - previousBest).clamp(0, 3).toInt() * 10),
       bestStars: best,
     );
 
