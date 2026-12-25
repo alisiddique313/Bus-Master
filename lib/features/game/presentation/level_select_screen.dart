@@ -36,10 +36,7 @@ class _LevelSelectScreenState extends State<LevelSelectScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('ADVENTURE MAP'),
-        centerTitle: true,
-      ),
+      appBar: AppBar(title: const Text('ADVENTURE MAP'), centerTitle: true),
       body: FutureBuilder<LevelProgress>(
         future: _progressFuture,
         builder: (context, snapshot) {
@@ -80,8 +77,7 @@ class _LevelSelectScreenState extends State<LevelSelectScreen> {
               Expanded(
                 child: GridView.builder(
                   padding: const EdgeInsets.fromLTRB(18, 4, 18, 24),
-                  gridDelegate:
-                      const SliverGridDelegateWithFixedCrossAxisCount(
+                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                     crossAxisCount: 4,
                     crossAxisSpacing: 10,
                     mainAxisSpacing: 12,
@@ -115,26 +111,23 @@ class _CoinPill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(30),
+    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+    decoration: BoxDecoration(
+      color: Colors.white,
+      borderRadius: BorderRadius.circular(30),
+    ),
+    child: Row(
+      children: [
+        const Icon(
+          Icons.monetization_on_rounded,
+          color: GameColors.yellow,
+          size: 18,
         ),
-        child: Row(
-          children: [
-            const Icon(
-              Icons.monetization_on_rounded,
-              color: GameColors.yellow,
-              size: 18,
-            ),
-            const SizedBox(width: 5),
-            Text(
-              '$coins',
-              style: const TextStyle(fontWeight: FontWeight.w900),
-            ),
-          ],
-        ),
-      );
+        const SizedBox(width: 5),
+        Text('$coins', style: const TextStyle(fontWeight: FontWeight.w900)),
+      ],
+    ),
+  );
 }
 
 class _LevelTile extends StatelessWidget {
@@ -152,44 +145,44 @@ class _LevelTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Material(
-        color: unlocked ? Colors.white : const Color(0xFFEAE7E0),
-        borderRadius: BorderRadius.circular(17),
-        child: InkWell(
-          onTap: onTap,
-          borderRadius: BorderRadius.circular(17),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Icon(
-                unlocked ? Icons.directions_bus_rounded : Icons.lock_rounded,
-                color: unlocked ? GameColors.coral : GameColors.muted,
-                size: 25,
-              ),
-              const SizedBox(height: 5),
-              Text(
-                '$number',
-                style: const TextStyle(
-                  color: GameColors.ink,
-                  fontSize: 16,
-                  fontWeight: FontWeight.w900,
-                ),
-              ),
-              const SizedBox(height: 3),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: List.generate(
-                  3,
-                  (index) => Icon(
-                    Icons.star_rounded,
-                    size: 11,
-                    color: index < stars
-                        ? GameColors.yellow
-                        : GameColors.muted.withValues(alpha: .25),
-                  ),
-                ),
-              ),
-            ],
+    color: unlocked ? Colors.white : const Color(0xFFEAE7E0),
+    borderRadius: BorderRadius.circular(17),
+    child: InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(17),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(
+            unlocked ? Icons.directions_bus_rounded : Icons.lock_rounded,
+            color: unlocked ? GameColors.coral : GameColors.muted,
+            size: 25,
           ),
-        ),
-      );
+          const SizedBox(height: 5),
+          Text(
+            '$number',
+            style: const TextStyle(
+              color: GameColors.ink,
+              fontSize: 16,
+              fontWeight: FontWeight.w900,
+            ),
+          ),
+          const SizedBox(height: 3),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: List.generate(
+              3,
+              (index) => Icon(
+                Icons.star_rounded,
+                size: 11,
+                color: index < stars
+                    ? GameColors.yellow
+                    : GameColors.muted.withValues(alpha: .25),
+              ),
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
 }

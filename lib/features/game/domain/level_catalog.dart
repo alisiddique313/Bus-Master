@@ -23,10 +23,7 @@ class LevelCatalog {
       final offset = (number + round) % colors.length;
       for (var index = 0; index < colors.length; index++) {
         final color = colors[(index + offset) % colors.length];
-        queue.add(Passenger(
-          id: 'L$number-P${queue.length + 1}',
-          color: color,
-        ));
+        queue.add(Passenger(id: 'L$number-P${queue.length + 1}', color: color));
       }
     }
 

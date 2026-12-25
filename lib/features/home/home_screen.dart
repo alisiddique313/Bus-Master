@@ -15,7 +15,9 @@ class HomeScreen extends StatelessWidget {
             return SingleChildScrollView(
               padding: const EdgeInsets.fromLTRB(22, 18, 22, 28),
               child: ConstrainedBox(
-                constraints: BoxConstraints(minHeight: constraints.maxHeight - 46),
+                constraints: BoxConstraints(
+                  minHeight: constraints.maxHeight - 46,
+                ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
@@ -23,9 +25,11 @@ class HomeScreen extends StatelessWidget {
                     const SizedBox(height: 28),
                     const _HeroArtwork(),
                     const SizedBox(height: 26),
-                    Text('Ready for a ride?',
-                        textAlign: TextAlign.center,
-                        style: Theme.of(context).textTheme.headlineLarge),
+                    Text(
+                      'Ready for a ride?',
+                      textAlign: TextAlign.center,
+                      style: Theme.of(context).textTheme.headlineLarge,
+                    ),
                     const SizedBox(height: 8),
                     const Text(
                       'Sort the passengers. Fill the buses. Clear the station!',
@@ -35,7 +39,9 @@ class HomeScreen extends StatelessWidget {
                     const SizedBox(height: 25),
                     FilledButton(
                       onPressed: () => Navigator.of(context).push(
-                        MaterialPageRoute<void>(builder: (_) => const LevelSelectScreen()),
+                        MaterialPageRoute<void>(
+                          builder: (_) => const LevelSelectScreen(),
+                        ),
                       ),
                       style: FilledButton.styleFrom(
                         backgroundColor: GameColors.coral,
@@ -52,10 +58,14 @@ class HomeScreen extends StatelessWidget {
                         children: [
                           Icon(Icons.play_arrow_rounded, size: 29),
                           SizedBox(width: 8),
-                          Text('PLAY NOW',
-                              style: TextStyle(
-                                  fontSize: 17, fontWeight: FontWeight.w900,
-                                  letterSpacing: 1)),
+                          Text(
+                            'PLAY NOW',
+                            style: TextStyle(
+                              fontSize: 17,
+                              fontWeight: FontWeight.w900,
+                              letterSpacing: 1,
+                            ),
+                          ),
                         ],
                       ),
                     ),
@@ -87,12 +97,15 @@ class HomeScreen extends StatelessWidget {
                     ),
                     const SizedBox(height: 18),
                     const Center(
-                      child: Text('BUS MASTER  •  VERSION 1.0.0',
-                          style: TextStyle(
-                              color: GameColors.muted,
-                              fontSize: 10,
-                              fontWeight: FontWeight.w800,
-                              letterSpacing: 1.1)),
+                      child: Text(
+                        'BUS MASTER  •  VERSION 1.0.0',
+                        style: TextStyle(
+                          color: GameColors.muted,
+                          fontSize: 10,
+                          fontWeight: FontWeight.w800,
+                          letterSpacing: 1.1,
+                        ),
+                      ),
                     ),
                   ],
                 ),
@@ -107,7 +120,9 @@ class HomeScreen extends StatelessWidget {
   void _showComingSoon(BuildContext context) {
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(
-        content: Text('The game is being built. Gameplay arrives in the next stage!'),
+        content: Text(
+          'The game is being built. Gameplay arrives in the next stage!',
+        ),
         behavior: SnackBarBehavior.floating,
       ),
     );
@@ -128,25 +143,34 @@ class _TopBar extends StatelessWidget {
             color: GameColors.yellow,
             borderRadius: BorderRadius.circular(15),
           ),
-          child: const Icon(Icons.directions_bus_rounded,
-              color: GameColors.ink, size: 29),
+          child: const Icon(
+            Icons.directions_bus_rounded,
+            color: GameColors.ink,
+            size: 29,
+          ),
         ),
         const SizedBox(width: 11),
         const Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('BUS MASTER',
-                style: TextStyle(
-                    color: GameColors.ink,
-                    fontSize: 17,
-                    fontWeight: FontWeight.w900,
-                    letterSpacing: 1.1)),
-            Text('PUZZLE ADVENTURE',
-                style: TextStyle(
-                    color: GameColors.muted,
-                    fontSize: 9,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: 1.5)),
+            Text(
+              'BUS MASTER',
+              style: TextStyle(
+                color: GameColors.ink,
+                fontSize: 17,
+                fontWeight: FontWeight.w900,
+                letterSpacing: 1.1,
+              ),
+            ),
+            Text(
+              'PUZZLE ADVENTURE',
+              style: TextStyle(
+                color: GameColors.muted,
+                fontSize: 9,
+                fontWeight: FontWeight.w800,
+                letterSpacing: 1.5,
+              ),
+            ),
           ],
         ),
         const Spacer(),
@@ -183,9 +207,13 @@ class _CurrencyPill extends StatelessWidget {
         children: [
           Icon(icon, color: GameColors.yellow, size: 17),
           const SizedBox(width: 4),
-          Text(value,
-              style: const TextStyle(
-                  color: GameColors.ink, fontWeight: FontWeight.w900)),
+          Text(
+            value,
+            style: const TextStyle(
+              color: GameColors.ink,
+              fontWeight: FontWeight.w900,
+            ),
+          ),
         ],
       ),
     );
@@ -210,16 +238,8 @@ class _HeroArtwork extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       child: Stack(
         children: [
-          Positioned(
-            top: 22,
-            left: 25,
-            child: _Cloud(width: 72),
-          ),
-          Positioned(
-            top: 48,
-            right: 28,
-            child: _Cloud(width: 52),
-          ),
+          Positioned(top: 22, left: 25, child: _Cloud(width: 72)),
+          Positioned(top: 48, right: 28, child: _Cloud(width: 52)),
           Positioned(
             bottom: 0,
             left: 0,
@@ -230,13 +250,12 @@ class _HeroArtwork extends StatelessWidget {
             bottom: 36,
             left: 0,
             right: 0,
-            child: Container(height: 8, color: Colors.white.withValues(alpha: 0.7)),
+            child: Container(
+              height: 8,
+              color: Colors.white.withValues(alpha: 0.7),
+            ),
           ),
-          const Positioned(
-            left: 30,
-            bottom: 52,
-            child: _BusIllustration(),
-          ),
+          const Positioned(left: 30, bottom: 52, child: _BusIllustration()),
           Positioned(
             right: 24,
             bottom: 60,
@@ -266,8 +285,11 @@ class _Cloud extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Icon(Icons.cloud_rounded, color: Colors.white.withValues(alpha: 0.9),
-        size: width);
+    return Icon(
+      Icons.cloud_rounded,
+      color: Colors.white.withValues(alpha: 0.9),
+      size: width,
+    );
   }
 }
 
@@ -310,8 +332,11 @@ class _BusIllustration extends StatelessWidget {
                       border: Border.all(color: GameColors.ink, width: 2),
                       borderRadius: BorderRadius.circular(6),
                     ),
-                    child: const Icon(Icons.person_rounded,
-                        size: 18, color: GameColors.navy),
+                    child: const Icon(
+                      Icons.person_rounded,
+                      size: 18,
+                      color: GameColors.navy,
+                    ),
                   ),
                 ),
               ),
@@ -330,16 +355,8 @@ class _BusIllustration extends StatelessWidget {
               ),
             ),
           ),
-          Positioned(
-            bottom: 2,
-            left: 30,
-            child: _Wheel(),
-          ),
-          Positioned(
-            bottom: 2,
-            right: 30,
-            child: _Wheel(),
-          ),
+          Positioned(bottom: 2, left: 30, child: _Wheel()),
+          Positioned(bottom: 2, right: 30, child: _Wheel()),
         ],
       ),
     );
@@ -378,13 +395,21 @@ class _Passenger extends StatelessWidget {
         shape: BoxShape.circle,
         border: Border.all(color: Colors.white, width: 3),
         boxShadow: [
-          BoxShadow(color: GameColors.ink.withValues(alpha: 0.12),
-              blurRadius: 7, offset: const Offset(0, 3)),
+          BoxShadow(
+            color: GameColors.ink.withValues(alpha: 0.12),
+            blurRadius: 7,
+            offset: const Offset(0, 3),
+          ),
         ],
       ),
-      child: Text(face,
-          style: const TextStyle(
-              color: Colors.white, fontSize: 22, fontWeight: FontWeight.w900)),
+      child: Text(
+        face,
+        style: const TextStyle(
+          color: Colors.white,
+          fontSize: 22,
+          fontWeight: FontWeight.w900,
+        ),
+      ),
     );
   }
 }
@@ -418,11 +443,14 @@ class _MenuTile extends StatelessWidget {
               Icon(icon, color: color, size: 23),
               const SizedBox(width: 7),
               Flexible(
-                child: Text(label,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                        color: GameColors.ink,
-                        fontWeight: FontWeight.w800)),
+                child: Text(
+                  label,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    color: GameColors.ink,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
               ),
             ],
           ),

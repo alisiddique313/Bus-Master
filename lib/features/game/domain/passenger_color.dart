@@ -1,7 +1,1 @@
-enum PassengerColor {
-  coral,
-  blue,
-  yellow,
-  mint,
-  purple,
-}
+enum PassengerColor { coral, blue, yellow, mint, purple }

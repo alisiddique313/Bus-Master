@@ -11,8 +11,9 @@ void main() {
     SharedPreferences.setMockInitialValues({});
   });
 
-  testWidgets('home screen displays Bus Master branding and play action',
-      (tester) async {
+  testWidgets('home screen displays Bus Master branding and play action', (
+    tester,
+  ) async {
     await tester.pumpWidget(const MaterialApp(home: HomeScreen()));
 
     expect(find.text('BUS MASTER'), findsOneWidget);
