@@ -1,6 +1,5 @@
 import 'boarding_result.dart';
 import 'game_state.dart';
-import 'game_state.dart' show GameStatus;
 
 /// Pure game rules. UI and animation code can safely react to the returned state.
 class BoardingEngine {
