@@ -9,10 +9,8 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   const engine = BoardingEngine();
 
-  GameState state({
-    required List<Passenger> queue,
-    required List<Bus> buses,
-  }) => GameState(queue: queue, buses: buses);
+  GameState state({required List<Passenger> queue, required List<Bus> buses}) =>
+      GameState(queue: queue, buses: buses);
 
   test('boards matching passengers without changing other queue order', () {
     final initial = state(
@@ -40,12 +38,8 @@ void main() {
 
   test('keeps a partially filled bus available for another turn', () {
     final initial = state(
-      queue: const [
-        Passenger(id: 'p1', color: PassengerColor.mint),
-      ],
-      buses: const [
-        Bus(id: 'b1', color: PassengerColor.mint, capacity: 3),
-      ],
+      queue: const [Passenger(id: 'p1', color: PassengerColor.mint)],
+      buses: const [Bus(id: 'b1', color: PassengerColor.mint, capacity: 3)],
     );
 
     final result = engine.boardBus(initial, 'b1');
@@ -57,12 +51,8 @@ void main() {
 
   test('rejects a bus when no matching passenger is waiting', () {
     final initial = state(
-      queue: const [
-        Passenger(id: 'p1', color: PassengerColor.yellow),
-      ],
-      buses: const [
-        Bus(id: 'b1', color: PassengerColor.blue, capacity: 2),
-      ],
+      queue: const [Passenger(id: 'p1', color: PassengerColor.yellow)],
+      buses: const [Bus(id: 'b1', color: PassengerColor.blue, capacity: 2)],
     );
 
     final result = engine.boardBus(initial, 'b1');
@@ -78,9 +68,7 @@ void main() {
         Passenger(id: 'p1', color: PassengerColor.blue),
         Passenger(id: 'p2', color: PassengerColor.coral),
       ],
-      buses: const [
-        Bus(id: 'b1', color: PassengerColor.blue, capacity: 1),
-      ],
+      buses: const [Bus(id: 'b1', color: PassengerColor.blue, capacity: 1)],
     );
 
     final result = engine.boardBus(initial, 'b1');
@@ -103,10 +91,7 @@ void main() {
   });
 
   test('rejects an unknown bus id', () {
-    final initial = state(
-      queue: const [],
-      buses: const [],
-    );
+    final initial = state(queue: const [], buses: const []);
 
     expect(
       engine.boardBus(initial, 'missing').failure,

@@ -11,12 +11,11 @@ void main() {
     SharedPreferences.setMockInitialValues({});
   });
 
-  testWidgets('level one boards both colours and saves completion',
-      (tester) async {
+  testWidgets('level one boards both colours and saves completion', (
+    tester,
+  ) async {
     final level = const LevelCatalog().level(1);
-    await tester.pumpWidget(
-      MaterialApp(home: GameScreen(level: level)),
-    );
+    await tester.pumpWidget(MaterialApp(home: GameScreen(level: level)));
 
     await tester.tap(find.text('CORAL'));
     await tester.pumpAndSettle();

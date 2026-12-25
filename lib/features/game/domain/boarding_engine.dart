@@ -26,9 +26,7 @@ class BoardingEngine {
         .toList(growable: false);
 
     if (matching.isEmpty) {
-      return const BoardingResult.failure(
-        BoardingFailure.noMatchingPassengers,
-      );
+      return const BoardingResult.failure(BoardingFailure.noMatchingPassengers);
     }
 
     final boardedIds = matching.map((passenger) => passenger.id).toSet();
@@ -36,7 +34,9 @@ class BoardingEngine {
         .where((passenger) => !boardedIds.contains(passenger.id))
         .toList(growable: false);
 
-    final updatedBus = bus.copyWith(passengers: bus.passengers + matching.length);
+    final updatedBus = bus.copyWith(
+      passengers: bus.passengers + matching.length,
+    );
     final updatedBuses = [...current.buses];
     if (updatedBus.isFull) {
       updatedBuses.removeAt(busIndex);
@@ -47,8 +47,8 @@ class BoardingEngine {
     final nextStatus = remainingQueue.isEmpty
         ? GameStatus.won
         : updatedBuses.isEmpty
-            ? GameStatus.lost
-            : GameStatus.playing;
+        ? GameStatus.lost
+        : GameStatus.playing;
 
     return BoardingResult.success(
       GameState(

@@ -21,8 +21,9 @@ void main() {
     for (var number = 1; number <= LevelCatalog.totalLevels; number++) {
       final level = catalog.level(number);
       for (final bus in level.buses) {
-        final passengerCount =
-            level.queue.where((passenger) => passenger.color == bus.color).length;
+        final passengerCount = level.queue
+            .where((passenger) => passenger.color == bus.color)
+            .length;
         expect(passengerCount, bus.capacity, reason: 'Level $number');
       }
     }
