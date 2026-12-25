@@ -35,7 +35,7 @@ class HomeScreen extends StatelessWidget {
                     const SizedBox(height: 25),
                     FilledButton(
                       onPressed: () => Navigator.of(context).push(
-                        MaterialPageRoute<void>(builder: (_) => const GameScreen()),
+                        MaterialPageRoute<void>(builder: (_) => const LevelSelectScreen()),
                       ),
                       style: FilledButton.styleFrom(
                         backgroundColor: GameColors.coral,
