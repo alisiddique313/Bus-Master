@@ -52,7 +52,8 @@ class LevelProgressRepository {
 
     final current = await load();
     final best = {...current.bestStars};
-    if (stars > (best[level] ?? 0)) best[level] = stars;
+    final previousBest = best[level] ?? 0;
+    if (stars > previousBest) best[level] = stars;
 
     final updated = LevelProgress(
       unlockedLevel: level >= 100
@@ -60,7 +61,7 @@ class LevelProgressRepository {
           : (level + 1 > current.unlockedLevel
               ? level + 1
               : current.unlockedLevel),
-      coins: current.coins + (stars * 10),
+      coins: current.coins + ((stars - previousBest).clamp(0, 3) * 10),
       bestStars: best,
     );
 
