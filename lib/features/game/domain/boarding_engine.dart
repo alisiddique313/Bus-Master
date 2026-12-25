@@ -47,8 +47,8 @@ class BoardingEngine {
     final nextStatus = remainingQueue.isEmpty
         ? GameStatus.won
         : updatedBuses.isEmpty
-        ? GameStatus.lost
-        : GameStatus.playing;
+            ? GameStatus.lost
+            : GameStatus.playing;
 
     return BoardingResult.success(
       GameState(

@@ -7,8 +7,8 @@ class LevelDefinition {
     required this.name,
     required List<Passenger> queue,
     required List<Bus> buses,
-  }) : queue = List.unmodifiable(queue),
-       buses = List.unmodifiable(buses);
+  })  : queue = List.unmodifiable(queue),
+        buses = List.unmodifiable(buses);
 
   final int number;
   final String name;
