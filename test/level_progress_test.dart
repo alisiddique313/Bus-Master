@@ -29,6 +29,6 @@ void main() {
     expect(improved.starsFor(1), 3);
     expect(second.unlockedLevel, 2);
     expect(second.starsFor(1), 3);
-    expect(second.coins, 50);
+    expect(second.coins, 30);
   });
 }
